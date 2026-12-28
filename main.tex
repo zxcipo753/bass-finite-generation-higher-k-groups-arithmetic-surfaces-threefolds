@@ -1,0 +1,1604 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[width=157mm,height=242mm,includefoot,footskip=10mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Integral descent and the higher K-groups of arithmetic models of surfaces},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Bass finite generation, decomposition of the diagonal and special fibres}}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdftrailerid{}
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=5000
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newcommand{\Thm}[1]{Theorem~\ref{thm:#1}}
+\newcommand{\Lem}[1]{Lemma~\ref{lem:#1}}
+\newcommand{\Sec}[1]{Section~\ref{sec:#1}}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\et}{\mathrm{\acute et}}
+\DeclareMathOperator{\CH}{CH}
+\DeclareMathOperator{\NS}{NS}
+\DeclareMathOperator{\tors}{tors}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\paper}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\title{\bfseries\LARGE Integral descent and the higher \(K\)-groups\\[.15em]
+  of arithmetic models of surfaces}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(X\) be a regular proper flat model over a number ring of a smooth
+projective geometrically integral surface \(V\). Suppose that, after
+extension of constants to an algebraic closure, the class of the generic
+point of \(V\) comes from a constant zero-cycle with rational coefficients.
+We prove that every \(K_n(X)\) is finitely generated and that every
+closed fibre has finite coherent \(G\)-groups in positive degrees.
+The positive ranks depend only on the Galois action on geometric
+divisor classes and the archimedean places. The proof specializes the
+diagonal at component valuations and extends an integral multiple of
+its class over the whole base. We compute the ranks for a surface of
+general type obtained from two Fermat quintics. We also prove descent
+along generically finite rational maps in dimension at most three and
+a finite-field theorem for threefolds whose generic zero-cycle class
+is supported on a curve.
+\end{abstract}
+
+\section{Introduction}\label{sec:1}
+
+Bass's finite generation conjecture asks whether the groups \(K_n(X)\)
+of a regular scheme of finite type over \(\ZZ\) are finitely generated
+for all \(n\geq 0\). Its coherent formulation and the dimension-one
+theorem are recorded in \cite[Conjecture~36 and Proposition~38]{Kahn}.
+The basic inputs in dimension one are Quillen's theorems for finite
+fields and number rings \cite{QF,QN} and his theorem for curves over
+finite fields, proved in print by Grayson \cite{Gr}. For a smooth
+proper curve over a finite field, Harder's rational calculation
+\cite{Harder} then gives finiteness in every positive degree.
+
+We study a regular model of a surface over a number field. There are
+two difficulties even when the generic fibre has a split rational
+Chow motive after extending the field. Localization involves a direct
+sum over all finite places, so finite generation of each summand
+does not control the image of the sum. Moreover, a singular proper
+fibre can acquire rational coherent classes by gluing components.
+For instance, identifying two rational points of a projective line
+over a finite field gives a curve with coherent \(G_1\) of rank one.
+We return to this example in \Sec{5}.
+
+Our approach starts from the decomposition of the diagonal of
+Bloch and Srinivas \cite{BS}. We use one integer multiple of the
+diagonal on the entire model. Its horizontal terms factor through
+number rings, and only finitely many vertical terms remain. The key
+point is to control a vertical term by looking at its first projection.
+Specialization at the generic point of a component suffices for this
+purpose, even when the component has multiplicity greater than one.
+
+\paragraph{Conventions.}
+We use \(K\)-theory of perfect complexes and coherent \(G\)-theory in
+nonnegative degrees, with their usual identification on regular
+schemes \cite{QH,TT}. All schemes under consideration are separated
+and of finite type over the indicated base. Dimensions are absolute.
+Write \(B_n(T)\) for finite generation of \(G_n(T)\), \(r_n(T)\)
+for its rational rank and \(t_n(T)\) for the order of its torsion
+subgroup when finite. Put \(A_{\QQ}=A\otimes_{\ZZ}\QQ\) for any
+abelian group \(A\). An arithmetic model is proper and flat over the
+full ring of integers. We impose no smoothness condition on closed
+fibres.
+
+\begin{theorem}[Arithmetic models]\label{thm:A}
+Let $F$ be a number field, $R=\mathcal O_F$, and let $X/R$ be a regular integral
+proper flat model of a smooth projective geometrically integral surface $V/F$. Assume
+that, over $\bar F$, the class of the generic point of $V$ comes from a constant
+zero-cycle with rational coefficients. More precisely, for $W=V_{\bar F}$ assume
+\begin{equation}\label{eq:1}
+[\eta_W]\in\operatorname{im}\bigl(\CH_0(W)_{\QQ}
+                   \longrightarrow \CH_0(W_{\bar F(W)})_{\QQ}\bigr).
+\end{equation}
+Then the following assertions hold.
+
+\begin{enumerate}
+\item $K_n(X)$ is finitely generated for every $n\ge 0$.
+\item $G_n(X_v)$ is \emph{finite} for every finite place $v$ and every $n>0$, even for
+reducible, nonreduced or singular fibres.
+\item For any sufficiently large finite Galois extension $L/F$, put
+$H=\operatorname{Gal}(L/F)$, $A=K_0(V_L)_{\QQ}$ and $R_L=\mathcal O_L$. For $n>0$,
+restriction to the generic fibre and extension to $L$ give the identifications
+\begin{equation}\label{eq:2}
+K_n(X)_{\QQ}=(A\otimes K_n(R_L)_{\QQ})^H
+ \ \subseteq\ (A\otimes K_n(L)_{\QQ})^H=K_n(V)_{\QQ}.
+\end{equation}
+\end{enumerate}
+Here the tensor products are over $\QQ$, and as an $H$-module
+$A\simeq\QQ^2\oplus\NS(V_{\bar F})_{\QQ}$, with trivial action on $\QQ^2$.
+\end{theorem}
+
+Bad reduction contributes no term to the positive ranks.
+The archimedean formula is \eqref{eq:19}. Degree zero has a separate local
+correction at each finite place, given in \eqref{eq:20}.
+
+The hypothesis is satisfied by geometrically rational surfaces, Enriques surfaces, and
+surfaces with $p_g=q_{\mathrm{irr}}=0$ that are geometrically dominated by a product
+of curves. For a geometrically rational surface one can transport the decomposition
+from the plane, resolving a birational map by point blowups. \Sec{9} gives a general
+type example over $\QQ$ with $r_n(X)=4$ for $n=5,9,13,\ldots$ and $K_n(X)$ finite in
+every other positive degree. The method of \Thm{A} also applies to arithmetic surfaces
+with geometrically rational generic curve.
+
+Finite generation also descends along rational maps in low dimension.
+We allow singularities on the normalized graph.
+
+\begin{theorem}[Descent along rational maps]\label{thm:B}
+Let $Y$ and $X$ be integral regular schemes of the same dimension $d\le 3$, proper
+over a finite field or over the ring of integers of a number field. Suppose there is a
+dominant generically finite rational map $Y\dashrightarrow X$ over the base, of degree
+$D$. For every $n\ge0$,
+\begin{equation}\label{eq:3}
+B_n(Y)\ \Longrightarrow\ B_n(X).
+\end{equation}
+In particular the property is birationally invariant in this setting. The statement
+allows wild ramification and inseparable degree.
+\end{theorem}
+
+For the quantitative form, let $p:P\to Y$ and $q:P\to X$ denote
+the projections from the normalization of the closed graph. Choose a
+closed subset $Z\subset Y$ of codimension at least two such that $p$
+is an isomorphism over $Y-Z$. Put $E=p^{-1}Z$, taking reduced
+structures on $E,Z$. If $B_n(Y)$ holds then
+\begin{equation}\label{eq:4}
+\begin{split}
+ r_n(X)&\le r_n(Y)+r_n(E)-r_n(Z),\\
+ t_n(X)&\le |K_n(X)[D^{d+1}]|\,
+                 \frac{t_n(Y)t_n(E)}{t_n(Z)}.
+\end{split}
+\end{equation}
+For $D=1$ the same calculation on each side gives an exact difference formula. The
+finite factor in \eqref{eq:4} has a coefficient bound in \Sec{2}. No finiteness
+conjecture for arbitrary projective surfaces over finite fields is needed in \eqref{eq:3}.
+
+Two steps use the dimension restriction. Exceptional divisors in
+the graph are birationally ruled surfaces or lower-dimensional schemes. Also, in
+dimension three the comparison with finite coefficients in degree \emph{two} still
+gives an injection. This last endpoint matters for $K_1$.
+
+\paragraph{Further results.}
+For varieties of abelian type over a finite field satisfying
+the Tate conjecture, Kahn \cite[Corollary~2.2 and Remark~2.3]{Ka}
+deduces that the higher $K$-groups are torsion. Integral finiteness
+requires a further argument. Gregory \cite{Gregory} computes higher
+$K$-groups for classes of surfaces using motivic cohomology.
+Vial \cite{Vial} characterizes motives with representable
+algebraically trivial Chow groups in all dimensions in terms of
+Lefschetz motives and twists of the degree-one motives of abelian
+varieties. In dimension three we use only the support of the class
+of the generic point.
+
+\Thm{C} gives finite generation in degree zero and finiteness in
+positive degrees for a smooth projective geometrically integral
+threefold over a finite field if, over the geometric function field,
+the class of its generic point is supported on a curve. This includes
+geometrically rationally chain connected threefolds.
+Theorems~\ref{thm:D} and~\ref{thm:E} reduce the two surface problems
+to hypersurface complements with a degree shift.
+
+For smooth projective $d$-folds over finite fields, Gupta, Krishna
+and Rathore \cite[Theorem~7.8]{GKR} obtain finite torsion for
+$n\ge d$ and a direct sum of a finite group and a uniquely divisible
+group for $n\ge d+1$. For geometrically integral varieties of
+dimension $d\ge2$, \Thm{F} gives finite torsion for positive
+$n\ge d-2$ and the splitting for $n\ge d-1$. The proof is independent.
+We control the additional term at the characteristic prime by
+restricting logarithmic forms to a fixed finite family of smooth
+sections. On an arbitrary smooth projective surface this leaves
+the rational vanishing problem open.
+
+\section{Fixed-exponent torsion}\label{sec:2}
+
+Clearing denominators leaves a kernel $A[m]=\ker(m:A\to A)$.
+We control this kernel using $K$- and $G$-theory with coefficients
+modulo $m$, defined by the cofibre of multiplication by $m$.
+
+\begin{lemma}\label{lem:2.1}
+For a regular integral scheme $T$ as in \Thm{B} and any prime $\ell$,
+\begin{equation}\label{eq:5}
+|K_s(T;\ZZ/\ell)|<\infty\quad(s\ge2).
+\end{equation}
+Also $K_0(T)[\ell]$ is finite. For $n>0$ and $M>0$ we have
+\begin{equation}\label{eq:6}
+|K_n(T)[M]|\ \le\
+ \prod_{\ell\mid M}|K_{n+1}(T;\ZZ/\ell)|^{v_\ell(M)}.
+\end{equation}
+\end{lemma}
+
+In degree zero the analogous product uses $|K_0(T)[\ell]|$.
+For $n>0$ the coefficient sequence gives
+\[
+0\longrightarrow K_{n+1}(T)/\ell
+ \longrightarrow K_{n+1}(T;\ZZ/\ell)
+ \longrightarrow K_n(T)[\ell]\longrightarrow0.
+\]
+Multiplication by $\ell^{a-1}$ embeds
+$K_n(T)[\ell^a]/K_n(T)[\ell^{a-1}]$ into $K_n(T)[\ell]$.
+Taking primary parts gives \eqref{eq:6} and the analogous assertion in degree zero.
+This controls a \emph{specified} exponent only.
+
+\subsection{Invertible coefficients}\label{sec:2.1}
+
+Put $d=\dim T$ and $U=T[1/\ell]$. We may assume $U$ is nonempty. At a point $x$ one has
+\[
+\operatorname{vcd}_\ell\kappa(x)\le\dim\overline{\{x\}}+1\le d+1.
+\]
+For a characteristic-zero point this uses the number field bound two plus the
+transcendence degree, and for positive characteristic the finite field bound one plus
+the transcendence degree. For $\ell=2$ use cohomological dimension after adjoining
+$\sqrt{-1}$.
+
+We use the field comparison of Clausen and Mathew
+\cite[Theorem~6.13 and Example~6.3]{CM}.
+For a field $k$ of characteristic different from $\ell$, write
+$b=\operatorname{vcd}_\ell(k)<\infty$. Let $K^{\mathrm{Sel}}$
+denote Selmer $K$-theory. The $\ell$-local fibre of
+$K(k)\to K^{\mathrm{Sel}}(k)$ has homotopy only in degrees $\le b-4$.
+Taking the cofibre of $\ell$ raises the upper bound by at most one.
+Since $\ell$ is invertible in $k$, the target modulo $\ell$ identifies
+with $L_{K(1)}K(k)/\ell$, where $L_{K(1)}$ denotes localization at
+height one at $\ell$. Consequently the comparison is injective at
+$s=b-2$ and an isomorphism for $s\ge b-1$ in nonnegative degrees.
+The proof at $2$ in \cite[pp.~1064--1065]{CM} uses virtual dimension.
+
+For clarity we give the passage to $U$ by the filtration of coherent
+theory by dimension of support. Its successive cofibres are wedges
+of field spectra, without suspension, by localization and
+d\'evissage \cite[\S7]{QH}. Localization at height one is exact
+and commutes with the wedges used here. Indeed, for $m=\ell^r$ the
+map $m\,\mathrm{id}_{M_m}$ on the Moore spectrum factors through
+the boundary $M_m\to\Sigma\mathbb S$, which is killed by $m$.
+Thus $m^2$ kills each coefficient spectrum and their wedge.
+On these spectra the smashing localization $L_1$ at $E(1)$ agrees
+with $L_{K(1)}$ by chromatic fracture, since the rational terms,
+including that of the localized spectrum, vanish.
+For $d\ge2$ the comparison fibres on all layers have zero homotopy
+in degrees $\ge d-1$. Exactness gives the same assertion for the
+finite filtration. Regularity identifies $G(U)$ with $K(U)$, so
+comparison is injective for $s\ge d-1$. In particular this includes
+$s=2$ when $d=3$. In dimensions zero and one we can use the
+dimension-one theorem directly.
+
+We next prove finiteness of the periodic target. By
+\cite[Example~6.3, Theorems~6.11 and~6.18, and Corollary~6.12]{CM}
+it is computed by an \'etale hypersheaf whose degree-$2j$ homotopy
+sheaf is $\mu_\ell^{\otimes j}$ and whose odd homotopy sheaves
+vanish. Taking its connective cover preserves nonnegative homotopy
+of sections. In these degrees the sheaves agree with those of the
+\'etale hypersheafification of connective $K$-theory with the same
+coefficients. The same holds modulo $4$ when $\ell=2$.
+The cohomology of each finite twist is finite in every degree.
+Indeed $U$ is proper over the base with $\ell$ inverted. Proper
+base change and constructibility reduce this assertion by Leray
+to the finite-field case or arithmetic finiteness on an open of
+a number ring \cite[Theorem~II.2.13]{ADT}. For odd $\ell$,
+and at $2$ after adjoining $\sqrt{-1}$, the cohomological dimension
+is bounded. Only a finite Postnikov interval then contributes in
+any fixed degree.
+
+\paragraph{Real places.}
+One cannot simply count terms on a diagonal of the unbounded mod-2 \'etale spectral
+sequence. Here is a truncation argument. Write $\mathcal K$ for the connective mod-2
+hypersheaf, $\mathcal K_j=\tau_{\ge 2j}\mathcal K$ for $j\ge0$. Cup product with
+$u=[-1]\in H^1(U,\ZZ/2)$ gives isomorphisms
+\[
+H^a(U,\ZZ/2)\ \xrightarrow{\ \sim\ }\ H^{a+1}(U,\ZZ/2)
+ \quad(a\gg0).
+\]
+In fact this is the connecting homomorphism for the extension of two copies of the
+constant sheaf by the rank-two permutation sheaf of $U[i]\to U$. The latter has
+bounded cohomology. All mod-2 twists here are constant.
+
+The stable Hopf element $\eta$ induces filtered maps
+\begin{equation}\label{eq:7}
+\Sigma\mathcal K_j\longrightarrow\mathcal K_{j+1}
+\end{equation}
+whose maps on consecutive Postnikov layers are cup product with $u$. The unit sends
+$\eta$ to $-1$ in algebraic $K_1$ \cite[p.~1065, n.~13]{CM}. Take its reduction in the
+connective mod-4 hypersheaf and lift to the sheaf truncation in degrees $\ge2$ (the
+quotient has no homotopy of sections in degree 1 or 2). Its leading class in
+$H^1(U,\mu_4)$ is the Kummer class of $-1$. This follows already from the determinant
+on the rank-zero part of connective $K$-theory by taking the cofibre of 4 on the units
+sheaf in degree one. The map on degree-two mod-4 stalks is the isomorphism to $\mu_4$
+given by the coefficient boundary. Pair with the mod-2 hypersheaf. A pairing of Moore
+spectra $M_4\wedge M_2\to M_2$ extending the unit exists since
+$4\,\mathrm{id}_{M_2}=0$. On even stalks this pairing is reduction of twists followed
+by multiplication, as is seen on the Bott generators over a separably closed field.
+The Kummer class therefore reduces to $u$. This constructs \eqref{eq:7} compatibly in
+$j$ and gives the asserted layer map without needing a unital multiplication on $M_2$
+itself.
+
+For fixed $t$ and $j$ large, \eqref{eq:7} induces an isomorphism on $\pi_t$ of
+sections. Indeed on layer $k\ge j$ it compares $H^{2k+1-t}$ with $H^{2k+2-t}$ by the
+displayed cup product. This is an isomorphism uniformly in $k\ge j$ and in degrees
+$t'\le t+2$ in place of $t$. Compare the finite intervals of layers $j,\ldots,N$ and
+$j+1,\ldots,N+1$. By extension the cofibres vanish in degrees
+$\le t+2$. Passing to the limit loses at most one degree in the
+Milnor sequence, which suffices for the isomorphism on $\pi_t$. Postnikov convergence
+here can be checked after the \'etale cover $U[i]$, where cohomological dimension is
+bounded on the finite-type \'etale basis. Restriction to this cover preserves limits
+and truncations and detects equivalences.
+
+Iterating at degrees $t,t-1,t-2,t-3$ shows that the image of $\pi_t\Gamma(U,\mathcal
+K_{j+4})$ in $\pi_t\Gamma(U,\mathcal K)$ is zero for large $j$, since forgetting the
+filtration gives multiplication by $\eta^4=0$ in the stable stems. Consequently
+$\pi_t\Gamma(U,\mathcal K)$ injects into the sections in degree $t$ of a finite
+Postnikov quotient. This proves finiteness also at real places.
+
+\subsection{Coefficients in characteristic \texorpdfstring{$\ell$}{l}}\label{sec:2.2}
+
+For a smooth projective variety $S/\FF_\ell$ of dimension $e\le3$, use the
+Geisser--Levine mod-$\ell$ calculation \cite[Theorem~8.3]{GL} and Zariski descent. The
+homotopy sheaf in degree $j$ is the logarithmic form sheaf $\nu^j=\Omega^j_{\log}$,
+zero for $j>e$. In total degree $s=j-a\ge e-1$ only $a=0,1$ can occur. The Zariski
+groups $H^0$ and $H^1$ of these sheaves are finite. Indeed the sheaves are the direct
+images from the \'etale site, so in degree one there is an injection into \'etale
+cohomology. The logarithmic Cartier sequence
+\[
+0\to \nu^j\to\Omega^j\xrightarrow{1-C^{-1}}
+                      \Omega^j/d\Omega^{j-1}\to0
+\]
+on the \'etale site and proper coherent finiteness give the assertion (the quotient is
+coherent with the Frobenius module structure). For $j=0$ this is the Artin--Schreier sequence. The same reasoning applies over any finite extension.
+
+For a finite-field scheme of dimension at most two, the groups $G_s(-;\ZZ/\ell)$ are
+finite for $s\ge1$ even in characteristic $\ell$. To see this, use smooth projective
+models of the function fields of the two-dimensional components and pass to common
+dense opens. Complements have dimension at most one, where integral $G_j$ is finitely
+generated in all nonnegative degrees by normalization, localization, and the curve and
+finite field theorems. This also proves the assertion for nonreduced schemes by
+d\'evissage. For a threefold in characteristic $\ell$, take a smooth projective
+birational model (by Cossart--Piltant \cite{CP}), and use the same comparison of opens
+in degrees $s\ge2$. On the model side the boundary term needed is $G_{s-1}$ with
+coefficients, hence the preceding surface case suffices. If $T$ is flat over a number
+ring, its characteristic-$\ell$ part has dimension at most two, and localization with
+\Sec{2.1} proves \eqref{eq:5}. This treats the residue characteristic even when it divides
+the degree of a map.
+
+\subsection{Torsion in degree zero}\label{sec:2.3}
+
+We include the argument because $K_0$ enters localization at $K_1$. We use the
+Kato--Saito finiteness theorem \cite{KS} for zero-cycles on proper regular arithmetic
+schemes (finite for a connected flat proper arithmetic scheme, finitely generated over a
+finite field). Passing to an open gives a quotient on zero-cycles. Over finite fields,
+$G_0$ of \emph{every} scheme of dimension at most two is finitely generated. On a
+smooth projective surface use the filtration by codimension of support, finite
+generation of the Picard group and the zero-cycle theorem, then pass to common opens
+as above.
+
+For a regular $U$ of dimension at most three obtained here by inverting $\ell$, the
+graded pieces of $K_0$ are $\ZZ$ on each component, $\operatorname{Pic}$, $\CH^2$, and
+in dimension three a quotient of $\CH_0$. In the Quillen spectral sequence the only
+possible higher incoming differential to $\CH^2$ comes from unramified units. They
+lift to $K_1(U)$, so it is zero. The Picard $\ell$-torsion is finite by Kummer theory.
+For $\CH^2[\ell]$ use the middle homology of
+\begin{equation}\label{eq:8}
+H^2(k(U),\mu_\ell^{\otimes2})\ \to\
+ \bigoplus_{x\in U^{(1)}}\kappa(x)^\times/\ell\ \to\
+ \bigoplus_{y\in U^{(2)}}\ZZ/\ell.
+\end{equation}
+Here $U^{(i)}$ denotes codimension $i$ and the calculation is componentwise. By
+absolute purity \cite{Fuji} and the \'etale coniveau spectral sequence this is
+$E_2^{1,2}=E_\infty^{1,2}$, a subquotient of finite
+$H^3_{\et}(U,\mu_\ell^{\otimes2})$. Incoming higher differentials have negative first
+index and outgoing ones land below the purity range. It maps onto $\CH^2(U)[\ell]$ by
+lifting the middle entries and dividing their total divisor by $\ell$. Changing lifts
+changes this by a rational equivalence. The first arrow gives zero under the map by
+Merkurjev--Suslin \cite{MS}, residue compatibility and the fact that consecutive
+Gersten differentials compose to zero. Conversely a representative of an
+$\ell$-torsion class gives such a tuple by the definition of rational equivalence.
+Thus $K_0(U)[\ell]$ is finite.
+
+In mixed characteristic the kernel on restricting $K_0(T)$ to $U$ is finitely
+generated by the finite-field $G_0$ observation. In characteristic $\ell$ it suffices
+to treat a smooth projective model. The mod-$\ell$ Milnor Gersten complex in degree
+two gives the same surjection onto $\CH^2[\ell]$, now from
+$H^1_{\mathrm{Zar}}(S,\nu^2)$ by Bloch--Gabber--Kato and the logarithmic Gersten
+resolution \cite{GS,GL}. It is finite by \Sec{2.2}. The Picard group is finitely
+generated. When changing proper models through a common open the kernels on $G_0$ are
+finitely generated and restriction is surjective. A quotient by a finitely generated
+subgroup $B$ preserves finiteness of $\ell$-torsion, by the extra term $B/\ell B$.
+This proves \Lem{2.1}.
+
+\section{The normalized graph and exceptional divisors}\label{sec:3}
+
+The main difficulty in \Thm{B} is the exceptional locus over the
+source of a rational map. We first bound the kernel attached to
+a proper morphism, then apply the bound to the two graph projections.
+
+For a proper dominant generically finite morphism $f:P\to X$
+of degree $D$ to a regular integral $d$-fold, define
+\[
+u_f:K_n(X)\to G_n(P),\qquad a\longmapsto f^*a\cdot[\mathcal O_P].
+\]
+This is pullback of perfect complexes followed by their action on the structure sheaf.
+It does not require flatness of $f$ or regularity of $P$. By the projection formula
+\[
+f_*u_f(a)=(D+b)a,\qquad b=[Rf_*\mathcal O_P]-D\in K_0(X),\qquad b^{d+1}=0.
+\]
+Indeed $b$ has generic rank zero. On each integral closed subscheme the restriction is
+zero over a dense open, since its rank is zero and a perfect complex is generically a
+complex of free modules. Multiplication by $b$ thus lowers the dimension-of-support
+filtration of $G_0$ by one. Apply this $d+1$ times to $[\mathcal O_X]$. Multiplying
+$D+b$ by $\sum_{i=0}^dD^{d-i}(-b)^i$ gives $D^{d+1}$. Hence
+\begin{equation}\label{eq:9}
+\ker u_f\ \subseteq\ K_n(X)[D^{d+1}].
+\end{equation}
+In particular for $D=1$, $f_*$ is split surjective and $u_f$ split injective in every
+degree.
+
+For the graph in \Thm{B} both projections are proper. Normalization is finite by
+excellence. The map $p$ is an isomorphism off a locus $Z$ of codimension at least two,
+since the rational map extends at every codimension-one discrete valuation ring by
+properness of $X$. Finite presentation gives an extension on a neighbourhood and $Y$
+is normal there. Thus $\dim Z\le1$. The key point is to control the \emph{entire} $E$,
+without assuming a factorization into blowups.
+
+\begin{lemma}\label{lem:3.1}
+Each exceptional prime divisor of $p$ is birational to a projective space of positive
+dimension over the function field of a scheme of dimension at most one.
+\end{lemma}
+
+\begin{proof}
+Let $V_0$ be its discrete valuation ring, with normalized valuation $v$. Start at the
+local ring $A_0$ of its centre on $Y$. As long as the centre has codimension $c\ge2$,
+blow up the centre on an open neighbourhood of its generic point on which both ambient
+scheme and centre are regular. Write $A_{j+1}$ for the local ring at the new centre.
+This operation is local, so only regularity at that centre is required. The maximal
+ideal of $A_j$ becomes principal, say $(t_j)$, in $A_{j+1}$, with $v(t_j)>0$.
+
+If this continued forever, $\bigcup_j A_j=V_0$. Indeed write a nonzero element of
+$V_0$ as $a/b$ in the common field, with $a,b\in A_0$ and $v(a)\ge v(b)$. As long as
+$v(b)>0$ both numerator and denominator belong to the current maximal ideal. Divide
+both by $t_j$ at the next step. The nonnegative integer $v(b)$ strictly decreases
+until the denominator is a unit. In particular the union of the residue fields would
+be $\kappa(V_0)$. This is a finitely generated extension of the initial centre field,
+so some centre would already have residue field $\kappa(V_0)$. By the dimension
+formula for finite-type schemes over the base its closure would have dimension $d-1$,
+a contradiction. In applying the formula a number field with $a$ parameters has
+closure dimension $a+1$, and a finite field with $a$ parameters has closure dimension
+$a$.
+
+At the first codimension-one centre its DVR equals the dominating DVR $V_0$. This
+centre is the generic point of the exceptional projective space over the preceding
+centre, since the blowup was along a regular centre of codimension $c\ge2$. Its field
+is $\kappa(\text{preceding centre})(z_1,\ldots,z_{c-1})$. The preceding centre has
+dimension at most $d-2$. This proves the lemma.
+\end{proof}
+
+Consequently every two-dimensional component of $E$ has a birational model $\PP^2$
+over a finite field or $\PP^1$ over a regular curve of finite type over $\ZZ$. For a
+horizontal centre one can use the ring of integers of a number field. The projective
+bundle formula gives finite generation on these models in every degree, by the known
+dimension-one cases. Two birational integral surfaces have common dense opens with
+complements of dimension at most one. Localization and d\'evissage therefore transfer
+finite generation in every degree. Taking disjoint dense opens in the top components
+proves $B_j(E)$ for all $j$, including degree zero. This argument works for arbitrary
+intersections among the components.
+
+The localization sequences for $(P,E)$ and $(Y,Z)$ have the same open term, with maps
+given by proper pushforward. Their homotopy pushout gives
+\[
+\cdots\longrightarrow G_n(E)\longrightarrow G_n(P)\oplus G_n(Z)
+        \xrightarrow{p_*-i_*} K_n(Y)\longrightarrow G_{n-1}(E)\longrightarrow\cdots .
+\]
+This follows by comparing the cofibres, so it uses no descent assertion for $K$-theory
+of singular schemes. By \eqref{eq:9} for $p$, the middle arrow is split surjective in
+degrees $n$ and $n+1$. In particular
+\begin{equation}\label{eq:10}
+G_n(P)\oplus G_n(Z)\ \simeq\ K_n(Y)\oplus G_n(E).
+\end{equation}
+If $B_n(Y)$ holds then $G_n(P)$ is finitely generated. By \eqref{eq:9} for $q$, the
+group $K_n(X)$ maps into it with finite kernel, by \Lem{2.1}. Subgroups of finitely
+generated abelian groups are finitely generated. Taking ranks and torsion in
+\eqref{eq:10} and using \eqref{eq:9} proves \eqref{eq:3}--\eqref{eq:4}. For a
+birational map apply \eqref{eq:10} also to $q$ and equate the two expressions for
+$G_n(P)$ with their respective correction groups. More explicitly, write $Z_X,E_X$ for
+the corresponding centre and exceptional locus on the $X$ side. Then
+\[
+\begin{aligned}
+ r_n(X)-r_n(Y)&=r_n(E)-r_n(Z)-r_n(E_X)+r_n(Z_X),\\
+ \frac{t_n(X)}{t_n(Y)}&=\frac{t_n(E)t_n(Z_X)}{t_n(Z)t_n(E_X)}.
+\end{aligned}
+\]
+This proves \Thm{B}.
+
+For example, the theorem applies to any regular proper arithmetic model of a
+geometrically unirational surface. After a finite extension a dominant rational
+parametrization, restricted if necessary to a general plane, gives a generically
+finite rational map from $\PP^2_{R_L}$, viewed over $R$. It also gives finite
+generation in all degrees on regular proper unirational threefolds over finite fields,
+including inseparable parametrizations. These examples alone would miss the general
+type case below.
+
+\section{A diagonal calculation on a surface}\label{sec:4}
+
+We begin the proof of \Thm{A}. The support calculation takes place in Chow groups
+with rational coefficients. An equality modulo numerical equivalence alone would not
+yield the kernel needed in \Sec{6}. Let $S/k$ be a smooth projective geometrically
+integral surface with $[\eta_S]=[z_{k(S)}]$ for a degree-one zero-cycle $z$ on $S$. By
+the direct limit over the opens of the first factor and Chow localization,
+\[
+B=\Delta_S-S\times z
+      \quad\text{is supported on } C\times S
+\]
+for a proper closed $C\subset S$. Regard the first variable as the source of a
+correspondence. The transpose $B^t$ is supported on $S\times C$. The composition
+$B^t\circ B$ is supported on $C\times C$, by the intersection product with supports on
+the smooth triple product. Also
+\begin{equation}\label{eq:11}
+B^t\circ B=\Delta_S-S\times z-z\times S,
+\end{equation}
+because $(z\times S)\circ(S\times z)$ contains the intersection of two zero-cycles in
+the middle surface, which vanishes. The order of these two factors matters. After a
+finite extension separating the geometric components, dimension-two cycles on $C\times
+C$ are linear combinations of products of curves. Thus $\Delta_S$ is a sum of exterior
+products in $\CH^2(S\times S)_{\QQ}$ after finite extension.
+
+Condition \eqref{eq:1} is finite data. The cycles, the rational equivalence and the
+support statement all descend to a finite extension. We may then enlarge to a Galois
+extension $L/F$ so that the products in \eqref{eq:11} are defined there. Equivalently
+one may start with a decomposition of the rational Chow diagonal after finite
+extension. The converse follows by restriction to the first generic point.
+
+For smooth projective varieties over a field the rational Chern character is a ring
+isomorphism between $K_0$ with rational coefficients and the direct sum of Chow groups
+with rational coefficients. By Riemann--Roch for the diagonal \cite[Chapters~15
+and~18]{Fulton},
+\[
+\operatorname{ch}[\mathcal O_{\Delta_S}]
+               =\Delta_{S*}(\operatorname{td}(T_S)^{-1}).
+\]
+By \eqref{eq:11} and the projection formula this too is a sum of exterior products.
+Consequently over the splitting field we have an \emph{actual} equality
+\begin{equation}\label{eq:12}
+[\mathcal O_{\Delta_S}]=\sum_i a_i\boxtimes b_i
+                         \quad\text{in } K_0(S\times S)_{\QQ}.
+\end{equation}
+Acting on $K_0(S)_{\QQ}$ gives the identity as $\sum_i b_i\,\chi(a_i\,\cdot\,)$. The
+pairing $(x,y)\mapsto\chi(xy)$ is therefore perfect and the span is finite
+dimensional. Applying \eqref{eq:11} also shows that all geometric divisor classes are
+spanned by the chosen curves and the geometric zero-cycle group is one dimensional
+over $\QQ$. The divisor intersection form is nondegenerate on $\CH^1_{\QQ}$ by the
+same identity. Algebraically trivial divisors thus vanish rationally. Restriction to a
+field extension is injective with rational coefficients by transfer for finite
+extensions and by continuity for algebraic ones. The spanning curves remain a spanning
+set after passing to the algebraic closure. This gives the description of $A$ in
+\Thm{A}.
+
+For all $n\ge0$ external product induces an isomorphism
+\begin{equation}\label{eq:13}
+K_0(S)_{\QQ}\otimes K_n(k)_{\QQ}
+                  \ \xrightarrow{\sim}\ K_n(S)_{\QQ}
+\end{equation}
+when \eqref{eq:12} holds over $k$. Indeed the correspondence acts on a class $x$ by
+$\sum_i b_i\cdot\pi^*\pi_*(a_i x)$, with $\pi:S\to\operatorname{Spec}k$. This gives
+surjectivity. Pairing with the dual Euler basis gives injectivity.
+
+\paragraph{Finite-field consequence.}
+If \eqref{eq:1} holds geometrically for a smooth projective surface over a finite
+field then $K_n(S)$ is finite for all $n>0$. To pass to integral groups, write
+$a_i=a_i'/r_i$,
+$b_i=b_i'/s_i$ in \eqref{eq:12} and take $m$ divisible by every $r_i s_i$.
+Then
+\[
+m[\mathcal O_\Delta]-\sum_i\frac{m}{r_i s_i}
+                       (a_i'\boxtimes b_i')
+\]
+is a single torsion element of the integral kernel group. If $u>0$
+annihilates this element, $N=um$ works simultaneously in every
+degree. This uses no finite generation of the kernel group. Over the splitting field
+$N K_n(S)$ lies in the sum of finitely many images of the finite groups $K_n(k)$. The
+kernel of multiplication by $N$ is finite by \Lem{2.1}. Descent across a finite
+constant extension uses restriction and transfer, with composite multiplication by the
+degree, and the same torsion lemma. This argument also works with a larger finite
+field of constants for a smooth integral surface which is not geometrically connected.
+In dimension one use the corresponding classical finiteness theorem for smooth proper
+curves over finite fields.
+
+\section{Specialization at a component valuation}\label{sec:5}
+
+We need a slightly different finite-field criterion. Passing to a smooth model of a
+component can introduce entire boundary curves, so \eqref{eq:1} need not hold for that
+model.
+
+\begin{lemma}\label{lem:5.1}
+Let $S$ be a smooth projective integral surface over a finite field $k$, not
+necessarily geometrically integral. Suppose the diagonal point restricts to zero in
+$\CH_0(O_{k(S)})_{\QQ}$ for some dense open $O\subset S$. Then $K_n(S)$ is finite for
+every $n>0$.
+\end{lemma}
+
+\begin{proof}
+By the direct limit description there is a dense open $O'\subset S$ such that the Chow
+diagonal vanishes on $O'\times_k O$. Riemann--Roch as in \Sec{4} gives vanishing of
+$[\mathcal O_\Delta]$ in rational $K_0$ there. Clear the torsion difference. By
+coherent localization an integer multiple of $[\mathcal O_\Delta]$ comes from $G_0$ of
+\[
+((S-O')\times S)\ \cup\ (S\times(S-O)).
+\]
+Its class is a sum of pushforwards from products with a smooth projective curve or a
+finite field on one side. Indeed $G_0$ is generated by structure sheaves of integral
+closed subschemes. For an integral support projecting onto a curve, take its strict
+transform over the normalization of that curve. The difference after pushforward is
+supported over finitely many points, by localization. A support projecting to a point
+already has the required form.
+
+On $K_n(S)$ the corresponding operations factor through the $K_n$ of those curves or
+fields. With the curve on the source side first pull back to the curve, then apply its
+kernel to $S$. With the curve on the target side first apply the kernel to the curve,
+then push forward. This follows directly from the projection formula. All these
+intermediate groups are finite for $n>0$. Hence some integer multiple of $K_n(S)$ is
+finite, and \Lem{2.1} finishes the proof.
+\end{proof}
+
+\begin{lemma}\label{lem:5.2}
+In \Thm{A} each reduced irreducible component $D$ of every closed fibre has a smooth
+projective birational model satisfying \Lem{5.1}.
+\end{lemma}
+
+\begin{proof}
+Put $k=\kappa(v)$ and $K=\kappa(D)$. The local ring of $X$ at the generic point of $D$
+is a discrete valuation ring (DVR) with fraction field $F(V)$ and residue field $K$.
+Choose a discrete valuation ring (DVR) $B$ above it in the finite extension $L(V)$,
+using normalization and localization. Its residue field $K'$ is finite over $K$ and
+may be inseparable. The ring $B$ contains $R_L$. The morphism $\operatorname{Spec}B\to
+X$ defines a section of $X_B$. Its generic point is the diagonal point of the generic
+surface over $L(V)$.
+
+Over $L$ fix the generic zero-cycle equality from \eqref{eq:1}. Specialize it along
+$B$ on $X_B$ using the Chow specialization for a flat family over a DVR
+\cite[\S20.3]{Fulton}. Explicitly take closures of cycles and intersect with the
+Cartier closed fibre. This is compatible with rational equivalence, since the normal
+line of the fibre is trivial and vertical classes give zero under the corresponding
+self-intersection. This formulation requires no regularity of $X_B$ or of its fibre.
+The section meets the closed fibre with length \emph{one}, because it is
+$\operatorname{Spec}B$ and the parameter is a uniformizer of $B$. Using a parameter of
+$R$ here would confuse the multiplicity of a component with the specialization of a
+section.
+
+Each point in the constant cycle over $L$ has closure in $X_{R_L}$ finite over $R_L$
+because the closure is integral, proper and one dimensional, with zero-dimensional
+fibres. Hence after specialization the right side is supported on the base change of a
+finite set of closed points of $X_v$. Push the equality from $K'$ down to $K$. The
+left side becomes $[K':K]$ times the $K$-point of $(X_v)_K$ determined by the generic
+point of $D$. Division by this degree is valid with rational coefficients.
+
+Take a smooth projective birational model $S$ of $D$.
+Only a common dense open is needed at this point. Remove from $D$ the other
+components, the finite support just obtained, and the complement of an isomorphism
+open with $S$. The remaining open is open in $(X_v)_{\mathrm{red}}$, and Chow groups
+ignore nilpotents. Restriction of the equality now gives precisely the vanishing in
+\Lem{5.1}, with $K=k(S)$. No claim of extending a zero-cycle identity from this open
+to all of $S$ without a boundary term is needed.
+\end{proof}
+
+It follows that
+\begin{equation}\label{eq:14}
+G_n(X_v)\text{ is finitely generated for every }n\ge0.
+\end{equation}
+Use the smooth models, common dense opens and the dimension-one boundary argument of
+\Sec{3}. At this stage \eqref{eq:14} only gives finite generation. Positive rank in
+the coherent $K$-theory of a singular proper scheme cannot generally be excluded just
+by knowing its normalized components.
+
+\paragraph{A singular curve.}
+Let $D$ be the split rational nodal curve over a finite field, $z$
+its node and $E$ the two points over $z$ on the normalization.
+Comparison of localization sequences gives
+\[
+G_1(\PP^1)\oplus G_1(z)\longrightarrow G_1(D)
+ \longrightarrow G_0(E)\longrightarrow G_0(\PP^1)\oplus G_0(z).
+\]
+The leftmost group is finite. The two columns of the last map are
+equal and nonzero, since the points are rationally equivalent on
+$\PP^1$ and both have degree one over $z$. Thus $r_1(D)=1$.
+To exclude an analogous contribution for the fibres in \Thm{A},
+we will need restriction in two adjacent degrees.
+
+\section{Extending the diagonal over the ring of integers}\label{sec:6}
+
+We work integrally with coherent kernels. For a class $c\in G_0(X\times_R X)$ write
+\[
+T_c(x)=(p_2)_*(p_1^*x\cdot c),\qquad x\in K_n(X).
+\]
+The result lies in $G_n(X)=K_n(X)$. Projection along the diagonal shows that
+$T_{[\mathcal O_\Delta]}=1$. We require regularity only on $X$. Both the product and
+the base change to $R_L$ may be singular.
+
+Over $L$ take \eqref{eq:12} for $V_L$. Clearing denominators and killing the torsion
+difference gives $N[\mathcal O_\Delta]=\sum_i a_i\boxtimes b_i$ with $N>0$ and
+integral $K$-classes over $L$. Express these classes using structure sheaves of
+integral subvarieties with integer coefficients. Take schematic closures in $X_{R_L}$.
+Each closure is flat over the Dedekind base by torsion-freeness. Their products over
+$R_L$, pushed down to $X\times_R X$, give finitely many kernels $c_i$ with signs and
+multiplicities included. On the generic fibre the pushed-down diagonal is $[L:F]$
+times the original one. By localization and continuity of $G_0$ there are finitely
+many vertical kernels $e_j$ such that
+\begin{equation}\label{eq:15}
+M[\mathcal O_{\Delta_X}]=\sum_i c_i+\sum_j e_j
+           \quad\text{in }G_0(X\times_R X),\qquad M=N[L:F].
+\end{equation}
+Each vertical kernel is pushed forward from $G_0(X_v\times_k X_v)$ at some finite
+place $v$ with $k=\kappa(v)$, by d\'evissage.
+
+\paragraph{Horizontal terms.}
+For closures $U,W$ over $R_L$ let $u:U\to X$, $w:W\to X$ be the structure maps, and
+$h:U\to\operatorname{Spec}R_L$, $g:W\to\operatorname{Spec}R_L$ the projections. The
+kernel of $U\times_{R_L}W$ acts by
+\begin{equation}\label{eq:16}
+x\ \longmapsto\ h_*(u^*x\cdot[\mathcal O_U])\in K_n(R_L)
+       \ \longmapsto\ w_*(g^*(\,\cdot\,)\cdot[\mathcal O_W]).
+\end{equation}
+This follows from flat base change along $g$ and the projection formula. In particular these
+operators have finitely generated image by Quillen's number-ring theorem \cite{QN}.
+
+\paragraph{Vertical terms.}
+Any given vertical kernel is a finite sum of kernels with action factoring through
+$K_n(T)$ for smooth projective models $T$ of integral closed subschemes of
+$(X_v)_{\mathrm{red}}$. To prove this take an integral support $J$ and its image $D'$
+under the first projection. Here we need a proper birational morphism $T\to D'$.
+Since $D'$ is proper, Chow's lemma gives an integral projective
+modification. Resolve this modification in dimension two, normalize
+in dimension one, and use the point itself in dimension zero. Over
+the perfect residue field the resulting regular projective $T$ is
+smooth. Over a dense open on which $T\to D'$ is an isomorphism, lift $J$ to $T\times_k
+X_v$ and take its closure. The difference of its proper pushforward and $[\mathcal
+O_J]$ in $G_0$ comes from a closed set with smaller first image, by localization on
+$D'\times_k X_v$. Induct on $\dim D'$. For each lifted class the action first
+restricts the perfect class $x$ to $T$, by projection formula, then applies the lifted
+coherent kernel and pushes into $X$. If $\dim D'=2$, it is a component and
+Lemmas~\ref{lem:5.1} and~\ref{lem:5.2} apply to the chosen model. In smaller dimension
+the models are smooth proper curves or finite fields.
+
+Thus the vertical operators have \emph{finite} image for $n>0$, and finitely generated
+image also for $n=0$. Formula \eqref{eq:15} gives that
+$M K_n(X)$ is finitely generated in every degree. The kernel of multiplication by $M$
+on $K_n(X)$ is finite by \Lem{2.1}. This proves integral finite generation in \Thm{A}.
+
+One quantitative version for $n>0$ uses a list of all individual factors in
+\eqref{eq:16} and all lifted vertical factors, allowing repetitions. If $h$ is the
+number of horizontal factors and $T_1,\ldots,T_a$ the vertical models, then
+\begin{equation}\label{eq:17}
+|\tors K_n(X)|\le
+ \left(\prod_{\ell\mid M}|K_{n+1}(X;\ZZ/\ell)|^{v_\ell(M)}\right)
+ |\tors K_n(R_L)|^h\prod_{j=1}^a |K_n(T_j)|.
+\end{equation}
+Indeed \eqref{eq:15} factors multiplication by $M$ through the direct sum of these
+groups. The first map carries torsion to torsion, and its kernel is killed by $M$.
+This last argument avoids bounding torsion in a quotient by torsion in its source,
+which would be false. The bound is in terms of a chosen integral decomposition. It is
+not an algorithm for finding $N$ from Betti numbers.
+
+\section{Positive ranks and finiteness on the whole special fibre}\label{sec:7}
+
+By \eqref{eq:13} and finite Galois restriction and transfer,
+\[
+K_n(V)_{\QQ}\simeq (A\otimes K_n(L)_{\QQ})^H .
+\]
+Indeed the composites for the field extension are multiplication by $|H|$ downstairs
+and the sum of the group elements upstairs. The identification respects $H$ because
+the external product is natural.
+
+For $n>0$, $K_n(R_L)_{\QQ}\to K_n(L)_{\QQ}$ is injective by localization and
+finite-field finiteness, and is surjective for $n\ge2$. Suppose $x\in K_n(X)_{\QQ}$
+restricts to zero on $V$. Every first arrow in \eqref{eq:16} then gives a class in
+$K_n(R_L)_{\QQ}$ with zero generic restriction, hence is zero. The vertical terms of
+\eqref{eq:15} are zero rationally in positive degrees. Thus $Mx=0$, proving
+\emph{injectivity} of restriction.
+
+The image lies in $(A\otimes K_n(R_L)_{\QQ})^H$ by \eqref{eq:15}--\eqref{eq:16}. In
+more detail, restricting the second arrow of \eqref{eq:16} to $V$ and pulling to $L$
+gives a sum of translates of the generic class of $W$ times a class from
+$K_n(R_L)_{\QQ}$. Conversely for $a\in A$ and $b\in K_n(R_L)_{\QQ}$ lift $a$ to
+$\widetilde a\in G_0(X_{R_L})_{\QQ}$, possible by localization. Multiply by the
+pullback of $b$ and push down to $G_n(X)_{\QQ}$. Restricting to $V_L$ gives
+$\sum_{\sigma\in H}\sigma(a\otimes b)$. These sums span the invariants. This proves
+\eqref{eq:2}, including the distinction between integral units and all field units at
+$n=1$.
+
+The localization sequence for the generic fibre is the direct limit over deleting
+finitely many closed fibres. Its relevant part over $\QQ$ is
+\begin{equation}\label{eq:18}
+K_{n+1}(X)_{\QQ}\to K_{n+1}(V)_{\QQ}
+ \to \bigoplus_v G_n(X_v)_{\QQ}
+ \to K_n(X)_{\QQ}\to K_n(V)_{\QQ}.
+\end{equation}
+For $n>0$ the first map is surjective by \eqref{eq:2} in degree $n+1\ge2$ and the last
+is injective in degree $n$. Hence every middle summand is zero. Combined with
+\eqref{eq:14} this proves finiteness on the \emph{whole} special fibre. In particular
+it is essential to establish both sides of the restriction assertion. This completes
+the proof of \Thm{A}.
+
+Here is the numerical form. For each real place $v$ of $F$ choose an extension to $L$
+and let $c_v$ be its complex conjugation, equal to 1 at a real extension. Put
+\[
+b_\pm=r_2(F)\dim A+\sum_{v\ {\mathrm{real}}}\dim A^{c_v=\pm1},
+ \qquad a_F=\dim A^H ,
+\]
+where $r_2(F)$ counts conjugate pairs of nonreal embeddings. Dirichlet's unit theorem
+and Borel's regulator theorem \cite{Borel,BorelZ} in their equivariant forms give
+\begin{equation}\label{eq:19}
+r_n(X)=
+ \begin{cases}
+ b_+-a_F& n=1,\\
+ 0&n>0\text{ even},\\
+ b_-&n\equiv3\pmod4,\\
+ b_+&n\equiv1\pmod4,\ n\ge5 .
+ \end{cases}
+\end{equation}
+Indeed the regulator representation after real scalar extension is the plus or minus
+space on the embeddings of $L$, and the unit representation removes one trivial
+summand from the plus space. Taking invariants after tensoring with $A$ gives these
+dimensions. In particular all positive even groups are finite.
+
+\section{The degree-zero correction}\label{sec:8}
+
+For $w\mid v$ write $H_w$ for the decomposition group in $H$. The divisor sequence for
+$L^\times$ and finiteness of the ideal class group give
+\[
+K_1(V)_{\QQ}/K_1(X)_{\QQ}
+     \simeq\left(A\otimes\bigoplus_{w\ {\mathrm{finite}}}\QQ[w]\right)^H
+     \simeq \bigoplus_{v\ {\mathrm{finite}}} A^{H_w}.
+\]
+Under the boundary in \eqref{eq:18} the $v$-summand maps into $G_0(X_v)_{\QQ}$. To see
+the support statement, lift divisors over $v$ to rationalized field units with zero
+valuations away from $v$, using the finite class group. The lifting argument of
+\Sec{7} with $v$ deleted extends the corresponding invariant sums over that open.
+Exactness and injectivity on the quotient now give a separate injection at each $v$.
+Finally $K_0(X)\to K_0(V)$ is surjective by coherent localization and regularity. We
+obtain
+\begin{equation}\label{eq:20}
+r_0(X)= a_F+\sum_{v\ {\mathrm{finite}}}
+              \left(\rank G_0(X_v)-\dim A^{H_w}\right).
+\end{equation}
+Each correction is nonnegative and only finitely many are nonzero, by the finite
+generation already proved. The differences are taken place by place before summation.
+
+For a geometrically rational generic curve the diagonal splits over a finite extension
+by the projective line formula. All vertical images in \Sec{6} have dimension at most
+one and \eqref{eq:14} is immediate. Thus the same proof works, with $A=\QQ^2$ and
+without the specialization lemmas.
+
+\paragraph{A fibre with a double component.}
+Start with $\PP^2_{\ZZ}$ and blow up a rational point in the fibre at
+a prime $p$. The strict transform $S=\operatorname{Bl}_{\mathrm{pt}}\PP^2$
+meets the exceptional plane $T$ in a line $C\simeq\PP^1$.
+Blow up $C$ and denote the resulting model by $X$. Both centres
+are regular. Locally along $C$ the base parameter is a unit times the
+product of the two local equations of the components. Thus
+\[
+ X_p=S+T+2U,\qquad
+ U=\PP_C\bigl(\mathcal O(-1)\oplus\mathcal O(1)\bigr).
+\]
+Here $S,T$ also denote their strict transforms, which are unchanged
+since $C$ is Cartier on each. The two summands of the normal bundle
+are the normals of $C$ in $S$ and $T$. The transforms are disjoint
+and meet $U$ in its two distinguished sections.
+
+By d\'evissage and localization for this union, $G_0(X_p)$ is the
+cokernel of the two gluing maps from $G_0(C)^{\oplus2}$ to
+$G_0(S)\oplus G_0(T)\oplus G_0(U)$. The component ranks are $4,3,4$
+by the projective bundle formula, since $S$ is ruled over $\PP^1$.
+Each gluing map is injective already on its outer component. The
+curve and point classes there are independent by their Chern characters.
+It follows that $r_0(X_p)=11-4=7$. Here $A=\QQ^3$ is trivial, and
+the other fibres are planes. Formula \eqref{eq:20} gives
+$r_0(X)=3+(7-3)=7$.
+
+The multiplicity enters the boundary map. Write $s=[\mathcal O_U(-1)]$
+for the tautological line and $h$ for the pullback of a point class
+on $C$. The sections have classes $1-s\pm hs$, and their point
+classes are $h-hs$. Up to sign, the boundary of $p$ is
+$[\mathcal O_{X_p}]$. Filtering by $S,T,U,U$ gives a unit class on
+each of $S,T$ and $s^2+s=3s-1$ on $U$. Indeed the fibre is principal,
+$\mathcal O_X(U)|_U=\mathcal O_U(-1)$, and $(1-s)^2=0$ by the bundle
+relation. This class has rank two on $U$. Multiplying by the pullbacks of
+$t=1-[\mathcal O_{\PP^2}(-1)]$ and $t^2$ gives two more boundary
+classes supported on $S$, as $T$ and $U$ map to the original point.
+Together the three classes have rank three modulo gluing, as also
+follows from the local injection above.
+
+\section{Surfaces of general type and a nonsplit quadric}\label{sec:9}
+
+\subsection{Vanishing geometric genus and irregularity}
+One sufficient condition, including general type cases, is that $V_{\bar F}$ be
+dominated by a product of curves and that $p_g(V)=q_{\mathrm{irr}}(V)=0$. Over
+$\mathbf C$ the Lefschetz $(1,1)$ theorem gives a basis of $H^2$ by divisors. The
+geometric N\'eron--Severi group is unchanged on extending algebraically closed fields.
+There is no odd cohomology. A degree-one rational zero-cycle, the fundamental class
+and the divisor basis with inverse intersection matrix define a Chow projector which
+is the identity on cohomology. The motive is finite dimensional in Kimura's sense.
+Resolve the rational map from the product by point blowups, then use push-pull for the
+generically finite morphism, the blowup formula and finite dimensionality of curve
+motives. The complementary projector is homologically, hence numerically, trivial.
+Kimura's nilpotence theorem \cite[\S7, (7.5)]{Kim} makes that idempotent zero. This
+proves \eqref{eq:11} over a finite extension. Here nilpotence is used only for this class of motives.
+
+For Enriques surfaces in characteristic zero the Bloch--Kas--Lieberman zero-cycle
+theorem \cite{BKL} gives the needed geometric relation. Indeed embed an algebraic
+closure of the geometric function field into $\mathbf C$ over the chosen countable
+algebraically closed ground field. Vanishing of a rational Chow class after extending
+an algebraically closed field descends by spreading the rational equivalence and
+specializing at a closed point of a nonempty open. From a finite extension of the
+function field one descends by transfer with rational coefficients. This reasoning
+also explains the use of \eqref{eq:1} in place of a statement just about rational
+points over a number field.
+
+\subsection{A quotient of two Fermat quintics}
+We use a Beauville surface with abelian group, a class studied
+in \cite{Beau}. We give the action explicitly to keep track of the
+field of definition of the two divisor classes. Let
+\[
+C:\ x^5+y^5+z^5=0,\qquad G=\mu_5^2,\qquad
+ B=\begin{pmatrix}1&3\\2&4\end{pmatrix}\pmod5.
+\]
+On $C$, $(s,t)$ acts by $(sx,ty,z)$. On $C\times C$ use this action on the first
+factor and twist the second by the exponent matrix $B$, so the pair of multipliers
+there is $(st^3,s^2t^4)$. All data are defined over $\QQ$. Over an algebraic closure
+identify $G$ with the additive plane over $\FF_5$. The nonidentity elements fixing
+points on $C$ lie on the three lines of slopes $0,\infty,1$, coming respectively from
+$x=0$, $y=0$, $z=0$. The images under $B$ have slopes $2,3,4$ respectively. The
+determinant is $-2$ modulo 5. Thus the product action is free, and the quotient
+$V=(C\times C)/G$ is smooth projective with ample canonical bundle by finite \'etale
+descent.
+
+The genus of $C$ is 6 and $C/G\simeq\PP^1$ by taking fifth powers. Hence $H^1(V)=0$ by
+invariants, and the topological Euler characteristic is $(-10)^2/25=4$. Poincar\'e
+duality gives $b_2=2$. The two fibre classes $D_1,D_2$ of $V\to C/G$ coming from the
+projections are defined over $\QQ$ and have intersection matrix
+\[
+\begin{pmatrix}0&25\\25&0\end{pmatrix}.
+\]
+Indeed $V\to(C/G)^2$ has degree $25$. Thus they span $H^2$, so the geometric genus is
+zero. Adjunction gives $K_C=\mathcal O_C(2)$, whereas the map $C\to C/G$ pulls back a
+point to a divisor of class $\mathcal O_C(5)$. Pulling back to the product and using
+transfer gives $K_V=\tfrac25(D_1+D_2)$ rationally and $K_V^2=8$. The preceding
+projector argument applies with middle term $(D_1\times D_2+D_2\times D_1)/25$. The
+representation $A$ is trivial of dimension four. For \emph{every} regular proper flat
+model over $\ZZ$ formula \eqref{eq:19} gives
+\[
+\rank K_n(X)=
+     \begin{cases}
+        4 & n\equiv1\pmod4,\quad n\ge5,\\
+        0 & \text{all other }n>0.
+     \end{cases}
+\]
+All rank-zero groups here are finite, and every positive coherent $K$-group of the
+fibre at 5 is finite as well. Nothing assumes that the displayed quotient has good
+reduction at 5. Regular proper models exist by taking an integral projective closure
+and using resolution of three-dimensional excellent arithmetic schemes \cite{CP}. The
+construction does not produce an explicit resolution at 5.
+
+\subsection{The effect of conjugation}
+For a smooth quadric surface over $\QQ$ whose real form has one positive and three
+negative squares, complex conjugation interchanges the two rulings. In this nonsplit
+discriminant case $\dim A=4$, $\dim A^H=3$, $b_+=3$, $b_-=1$. The ranks in degrees
+$1,3,5$ are $0,1,3$. Merely multiplying the number-ring ranks by the geometric Picard
+rank plus two would give the wrong answer.
+
+\newpage
+\section{A finite-field threefold theorem}\label{sec:10}
+
+\begin{theorem}[Threefolds with support on a curve]\label{thm:C}
+Let $Y$ be smooth projective geometrically integral of dimension three over a finite
+field $k$. Suppose that on $\bar Y=Y_{\bar k}$ there is a closed set $C$ of dimension
+at most one such that
+\begin{equation}\label{eq:21}
+[\eta_{\bar Y}]\in
+ \operatorname{im}\bigl(\CH_0(C_{\bar k(Y)})_{\QQ}
+             \to \CH_0(\bar Y_{\bar k(Y)})_{\QQ}\bigr).
+\end{equation}
+Then $K_0(Y)$ is finitely generated and every $K_n(Y)$ for $n>0$ is finite. This
+includes geometrically rationally chain connected threefolds, even if no
+parametrization of known degree is given.
+\end{theorem}
+
+\begin{proof}
+For the last assertion, a dominant family of chains covers a dense
+open of the product of two copies of $\bar Y$. Fix a geometric
+second endpoint for which the first endpoints contain a dense open.
+A chain joins the generic point to this endpoint over an algebraic
+closure of the function field. The chain and the rational equivalence
+descend to a finite extension. Push down and divide by the degree to
+obtain \eqref{eq:21}. No separability of the family is required.
+
+Now work over the algebraic closure with rational Chow groups. All data used in the
+argument descend to some finite field. Spreading at the first generic point gives
+\[
+\Delta_Y=P+B,\qquad
+ \operatorname{supp}P\subset Y\times C,\qquad
+ \operatorname{supp}B\subset D\times Y,\quad \dim D\le2.
+\]
+Cycles supported over a curve or a point in either variable factor as Chow
+correspondences through smooth projective curves or points, by lifting integral cycles
+over the normalization of their image. We allow arbitrary codimension shifts in
+compositions. Expand $\Delta_Y=\Delta_Y^t\circ\Delta_Y$. All terms involving $P$ or
+$P^t$ already factor in this way. The last term $B^t\circ B$ is a three-cycle
+supported on $D\times D$. For any integral component, either one projection has
+dimension at most one, or both projections have dimension two. In the latter case lift
+it birationally to a divisor on $S\times T$ for smooth projective resolutions of the
+two surface images. Proper pushforward recovers the original cycle. This is the step
+specific to threefolds.
+
+Here is the needed divisor factorization. For a line bundle $\mathcal L$ on $S\times
+T$, choose base points. Modulo line bundles from the two factors it corresponds, by
+the Picard and Albanese universal properties and the see-saw principle, to
+\[
+f:\operatorname{Alb}(S)\longrightarrow\operatorname{Pic}^0(T)_{\mathrm{red}}.
+\]
+Choose a smooth ample curve $i:B_0\hookrightarrow S$ for which
+$i_*:J(B_0)\to\operatorname{Alb}(S)$ is surjective. For instance take a sufficiently
+ample smooth connected section through a base point. The weak Lefschetz injection on
+$H^1$ for an auxiliary prime different from the characteristic implies the stated
+surjectivity. Poincar\'e complete reducibility gives a section $s$ up to isogeny,
+scaled so that $i_*s=1$ in rational homomorphisms.
+We check the composition integrally. Every geometric point of an
+abelian variety over $\bar k$ is torsion, so rationalizing point
+groups before making this check would lose the information we need.
+
+Choose $m>0$ such that $s_0=ms$ is an actual homomorphism. Then
+$i_*s_0=[m]$ integrally, since homomorphisms of abelian varieties
+have no torsion. Indeed a morphism from a reduced connected variety
+to a finite group scheme is constant. Represent $s_0$ by a normalized
+line bundle $\mathcal A_0$ on $S\times B_0$ using
+$J(B_0)=\operatorname{Pic}^0(B_0)$. Take $\beta$ to be the restriction
+of $\mathcal L$ to $B_0\times T$ and form
+\[
+L_0=(p_{13})_*\bigl(p_{12}^*c_1(\mathcal A_0)\cdot p_{23}^*c_1(\beta)\bigr)
+ \in \CH^1(S\times T).
+\]
+For $x\in S(\bar k)$ with base point $x_0$, represent
+$\mathcal A_{0,x}\otimes\mathcal A_{0,x_0}^{-1}$ by a divisor
+$\sum_b n_b[b]$ of degree zero. Proper pushforward commutes with
+restriction to the fibre in this intersection calculation. Thus the
+difference of the two restrictions of $L_0$ in $\operatorname{Pic}(T)$ is
+\[
+\bigotimes_b\beta_b^{\,n_b}
+   = f i_*s_0\bigl(\operatorname{alb}_S(x)\bigr).
+\]
+These are values of morphisms from the reduced variety $S$ to the
+separated Picard variety. Equality at every geometric point gives
+equality of morphisms. By the Albanese property $L_0$ induces $mf$.
+We may now divide by $m$ in the homomorphism group tensored with
+$\QQ$. By see-saw the two remaining pullback divisors factor through
+points. Pushing these correspondences along $S,T\to Y$ preserves
+factorization, since this pushforward is composition with graphs.
+Thus the diagonal factors additively through smooth projective curves
+and points.
+
+For precision on the $K$-theory step, on smooth projective schemes send a total
+rational Chow correspondence $\gamma:U\rightsquigarrow W$ to the unique rational $K_0$
+class $e$ with
+\[
+\operatorname{ch}(e)=\gamma\cdot p_U^*\operatorname{td}(T_U)^{-1}.
+\]
+This convention takes the diagonal to $[\mathcal O_\Delta]$ and respects composition
+since Riemann--Roch for the projection of the triple product cancels the inverse Todd
+class of the intermediate variety. All codimension shifts become ordinary kernels
+acting on the same $K_n$. Clear denominators of the individual kernels as well as the
+torsion difference of the equality. Over a finite splitting field, a nonzero integer
+multiple of the identity on $K_n$ now factors through finitely many groups of smooth
+projective curves and points. For $n>0$ these groups are finite and for $n=0$ they are
+finitely generated. \Lem{2.1} and finite constant-field transfer prove the claim.
+\end{proof}
+
+For a smooth open of such a $Y$, degree one is always finitely generated by
+localization and the surface $G_0$ result. Higher degrees are finitely generated if
+the boundary surfaces admit smooth projective models satisfying \Lem{5.1}. The
+following calculation shows why dropping the boundary condition in all higher degrees
+would be a substantial extra theorem.
+
+The support dimension in \eqref{eq:21} has a concrete significance. If one
+allowed support on a surface $S$, then $Y=S\times\PP^1$ would
+satisfy the condition by moving along the line to $S\times\{\infty\}$.
+Since $K_n(Y)=K_n(S)^{\oplus2}$, this would include the entire
+smooth projective surface problem.
+
+\section{A degree-shift reduction to affine threefolds}\label{sec:11}
+
+\begin{theorem}[A hypersurface over a finite field]\label{thm:D}
+Let $k=\FF_q$, let $D\subset\PP^3_k$ be any nonempty hypersurface, and write
+$U=\PP^3-D$. This is a regular affine threefold. Put $f_j=1$ for positive even $j$ and
+$f_{2a-1}=(q^a-1)^4$ for $a\ge1$. For $n\ge2$ the localization boundary
+\begin{equation}\label{eq:22}
+K_n(U)\longrightarrow G_{n-1}(D)
+\end{equation}
+has kernel of order dividing $f_n$ and cokernel of order dividing $f_{n-1}$. In
+particular the rational ranks are equal, and finite generation on either side is
+equivalent. If one torsion subgroup is finite then both are, with
+\begin{equation}\label{eq:23}
+\frac{|\tors G_{n-1}(D)|}{f_{n-1}}
+ \ \le\ |\tors K_n(U)|\
+ \le f_n\,|\tors G_{n-1}(D)|.
+\end{equation}
+In degree one $K_1(U)$ is finitely generated and
+\begin{equation}\label{eq:24}
+r_1(U)=\rank G_0(D)-3.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By the projective bundle formula and Quillen's computation, $K_j(\PP^3)$ has order
+$f_j$ for $j>0$. The assertions about \eqref{eq:22} follow immediately from
+localization. A torsion class in the image has a torsion lift since the kernel is
+finite. This proves both inequalities of \eqref{eq:23}. In degree one the image of
+$G_0(D)$ in $K_0(\PP^3)_{\QQ}=\QQ[t]/(t^4)$, $t=1-[\mathcal O(-1)]$, has rank three.
+It is in the rank-zero ideal and contains the ideal generated by $1-(1-t)^{\deg D}$ by
+projection formula. This ideal is $(t)$ over $\QQ$. This proves \eqref{eq:24}, using
+finite generation of $G_0(D)$ from \Sec{2.3}.
+\end{proof}
+
+\paragraph{Birational hypersurface models.}
+For a geometrically integral surface $S/k$ choose a separating transcendence basis
+$x,y$ of $k(S)/k$ and a primitive element for the finite separable extension of
+$k(x,y)$. Clearing denominators and taking the projective closure of its irreducible
+affine equation yields an integral hypersurface $D\subset\PP^3$ birational to $S$. If
+the extension is trivial take a plane. One must allow singular hypersurfaces here.
+Passing between $S$ and $D$ through a common dense open gives for each $j\ge1$
+\begin{equation}\label{eq:25}
+B_j(S)\quad\Longleftrightarrow\quad B_{j+1}(U).
+\end{equation}
+Indeed the two terms required for either boundary in this comparison are $G_j$ and
+$G_{j-1}$ of schemes of dimension at most one, both finitely generated. For $j\ge3$
+even the rational ranks of $K_j(S)$ and $K_{j+1}(U)$ agree because $G_i$ of any
+finite-field curve is finite for $i\ge2$, by normalization and localization at points.
+For $j=1,2$ the comparison through a singular model can change ranks. Formula
+\eqref{eq:22} always uses the actual boundary. If $S$ has a larger constant field
+apply the construction over that finite field. This is a degreewise reduction of the
+surface problem over finite fields to complements of single hypersurfaces, with no
+resolution of singular threefolds needed for the reduction.
+
+\section{The arithmetic plane equation}\label{sec:12}
+
+There is an arithmetic analogue in which the ambient $K$-groups have nonzero ranks.
+Let $D\subset\PP^2_{\ZZ}$ be the hypersurface of a primitive homogeneous polynomial of
+positive degree $d$, and let $U=\PP^2_{\ZZ}-D$. Write $L_i=K_i(\ZZ)$, $b_i=\rank L_i$.
+Thus $b_0=1$, $b_i=1$ for $i\ge5$ congruent to $1\bmod 4$, and the other $b_i$ are
+zero.
+
+\begin{theorem}[An arithmetic plane equation]\label{thm:E}
+For $n\ge1$, $B_n(U)$ is equivalent to $B_{n-1}(D)$. The ranks satisfy the additive
+identity
+\begin{equation}\label{eq:26}
+r_n(U)+2b_{n-1} = b_n + \rank G_{n-1}(D).
+\end{equation}
+Let $s_1=\gcd(d,\binom d2)$, $s_2=d^2/s_1$, and set
+\[
+c_n=|\tors L_n|\,|L_n/s_1L_n|\,|L_n/s_2L_n|.
+\]
+Then for each $m>0$,
+\begin{equation}\label{eq:27}
+\begin{split}
+ |K_n(U)[m]|&\le c_n\,|G_{n-1}(D)[m]|,\\
+ |G_{n-1}(D)[m]|&\le |L_{n-1}[m]|^3\,|L_n/mL_n|^3\,|K_n(U)[m]|.
+\end{split}
+\end{equation}
+These are comparisons of cardinalities. For an integral horizontal $D$ the
+fixed-exponent groups are finite, as explained below.
+\end{theorem}
+
+\begin{proof}
+Write $I_i$ for the image of $G_i(D)$ in $K_i(\PP^2_{\ZZ})=L_i\oplus t L_i\oplus t^2
+L_i$, with $t=1-[\mathcal O(-1)]$. It contains the image of multiplication by
+$dt-\binom d2t^2$ by the projection formula. In the last two summands the two relevant
+columns are
+\[
+\begin{pmatrix}d&0\\-\binom d2&d\end{pmatrix},
+\]
+whose Smith invariants are $s_1,s_2$. The projection of $I_i$ to the first summand is
+torsion because restriction to the generic point kills $I_i$ and $t$, and
+$K_i(\ZZ)_{\QQ}\to K_i(\QQ(x,y))_{\QQ}$ is injective. The latter follows from localization for the number ring and injectivity for a pure transcendental extension, for example by
+spreading and evaluating on a rational point of a nonempty open over $\QQ$.
+Consequently $\rank I_i=2b_i$. The quotient $A_i=L_i^3/I_i$ has rank $b_i$ and torsion
+of order at most $c_i$. Indeed after dividing out the two columns the remaining
+subgroup has finite projection to $L_i$ and lies in the torsion subgroup of $L_i\oplus
+L_i/s_1L_i\oplus L_i/s_2L_i$.
+
+Localization gives two short exact sequences, with $J_{n-1}$ the kernel of pushforward
+from $D$,
+\[
+0\to A_n\to K_n(U)\to J_{n-1}\to0,\qquad
+ 0\to J_{n-1}\to G_{n-1}(D)\to I_{n-1}\to0.
+\]
+This proves the equivalence and \eqref{eq:26}. For the first inequality of
+\eqref{eq:27} take $m$-torsion in the first sequence. For the second use
+$I_{n-1}[m]\subset L_{n-1}[m]^3$ and the connecting map $J_{n-1}[m]\to A_n/mA_n$,
+whose target is a quotient of $(L_n/mL_n)^3$.
+\end{proof}
+
+For the finiteness assertion about fixed exponents, compare an integral horizontal $D$
+with a proper regular surface model $S$ by a common dense open $O$ (surface resolution
+suffices). The kernel of $K_j(S)\to G_j(O)$ is finitely generated, and its cokernel is
+a subgroup of a finitely generated group, by the dimension-one boundary. Thus
+$G_j(O)[m]$ is finite by \Lem{2.1} and the quotient observation of \Sec{2.3}. The same
+localization on $D$ gives finiteness of $G_j(D)[m]$. For $j=0$ use surjectivity on
+$G_0$.
+
+Every integral arithmetic surface $S$ flat over $\ZZ$ has a function field finite
+separable over $\QQ(x)$. A primitive element, its primitive integral equation and
+homogenization give such an integral $D$. Birational comparison through an open again
+gives
+\begin{equation}\label{eq:28}
+B_j(S)\ \Longleftrightarrow\ B_{j+1}(U)
+                      \qquad(j\ge1).
+\end{equation}
+This also applies to a regular surface which is not proper. Thus \eqref{eq:25} and
+\eqref{eq:28} put both surface problems inside \emph{single principal affine opens} of
+regular projective spaces of absolute dimension three. In \eqref{eq:26} the actual
+singular boundary must be retained. Horizontal curves replaced in forming a plane
+model may themselves have number-ring ranks.
+
+\section{The positive-degree obstruction over finite fields}\label{sec:13}
+
+Fixed exponents in \Lem{2.1} suffice for the descent theorems. On a smooth projective
+scheme over a finite field one can do better by keeping track of all coefficient
+powers. We give the argument to specify precisely what would still have to vanish.
+
+\begin{theorem}[Finite torsion and the rational summand]\label{thm:F}
+Let $S$ be smooth projective geometrically integral of dimension $d\ge2$ over
+$k=\FF_q$ of characteristic $p$.
+
+\begin{enumerate}
+\item If $n>0$ and $n\ge d-2$, the torsion subgroup of $K_n(S)$ is finite.
+\item If $n\ge d-1$, then, as abelian groups,
+\begin{equation}\label{eq:29}
+K_n(S)\simeq T_n\oplus K_n(S)_{\QQ},
+                    \qquad |T_n|<\infty.
+\end{equation}
+\end{enumerate}
+In that range finite generation is equivalent to rational vanishing, and implies
+finiteness. In dimension two this applies in all positive degrees. In
+dimension three the torsion assertion starts at $n=1$ and the splitting
+at $n=2$.
+\end{theorem}
+
+\begin{proof}
+We prove uniform bounds
+\begin{equation}\label{eq:30}
+|K_s(S;\ZZ/\ell^r)|\le C_{\ell,s}\qquad(r\ge1,\ s\ge d-1),
+\end{equation}
+where $C_{\ell,s}=1$ for almost all primes $\ell$ at each fixed $s$.
+
+\paragraph{Primes different from $p$.}
+For related finiteness results in \'etale cohomology see \cite{Kfin}.
+The support filtration argument of \Sec{2.1} works with this $d$, and at all powers of
+$\ell$ by the exact coefficient triangles. Indeed vanishing of the comparison fibre in
+degrees $\ge d-1$ passes from $\ell^{r-1}$ and $\ell$ to $\ell^r$ by exactness. Here
+there are no real places. The periodic \'etale spectral sequence bounds the order by
+the product of the orders of
+\[
+H^a(S,\ZZ/\ell^r(j)),\qquad
+             0\le a\le 2d+1,\qquad 2j=a+s .
+\]
+Only integral $j$ occur. Put $H^a_\ell(j)=H^a_{\et}(S,\ZZ_\ell(j))$. One may take
+\begin{equation}\label{eq:31}
+C_{\ell,s}=
+        \prod_{a,j}|H^a_\ell(j)|\,
+                    |H^{a+1}_\ell(j)_{\mathrm{tors}}|.
+\end{equation}
+Indeed the continuous integral groups are finitely generated over $\ZZ_\ell$, and
+$H^a_\ell(j)$ is torsion since the geometric cohomological degrees in
+Hochschild--Serre are $a$ and $a-1$, both strictly smaller than $2j$. The Weil bounds
+\cite{Del} exclude the eigenvalue $q^j$ in either degree. The coefficient exact
+sequence proves \eqref{eq:31}. By Gabber's theorem \cite{Gab} the geometric integral
+cohomology is torsion-free outside finitely many primes. Outside those primes and the
+prime divisors of the nonzero integers
+\[
+\det(q^j-F\mid H^i_{\et}(\bar S,\QQ_\ell)),
+       \qquad i=a,\ a-1
+\]
+in the displayed range, the mod-$\ell$ groups in question vanish by Hochschild--Serre.
+The polynomials are integral and independent of $\ell$, with $F$ geometric Frobenius.
+Omit nonexistent degrees. At such primes one may take $C_{\ell,s}=1$ by coefficient
+induction.
+
+\paragraph{The characteristic prime.}
+Write $\nu_r^j=W_r\Omega^j_{\log}$ on the \'etale site. For any smooth projective
+$e$-fold $Z$ over a finite field put
+\[
+h_i(Z)=|H^i_{\et}(Z,\ZZ_p)|\,
+                        |H^{i+1}_{\et}(Z,\ZZ_p)|\qquad(i\ge2),
+\]
+using continuous cohomology of the constant system. These numbers are finite and bound
+$|H^i_{\et}(Z,\ZZ/p^r)|$ uniformly. Here are the inputs for this fact. The
+finite-level groups over both the finite and the algebraically closed field are finite
+by Artin--Schreier--Witt and proper coherent finiteness (over the algebraic closure
+use surjectivity of Frobenius minus identity on the coherent semilinear pieces).
+Inverse systems of finite groups satisfy Mittag--Leffler. The inverse limits are
+finitely generated $\ZZ_p$-modules by the coefficient sequence modulo $p$ and compact
+Nakayama. The rational geometric $p$-adic \'etale cohomology with constant
+coefficients is the slope-zero part after scalar extension in crystalline cohomology,
+by the unit-root comparison of crystalline and \'etale cohomology \cite{Ill}. The
+theorem of Katz--Messing \cite{KM} gives the same Weil weights as for primes different
+from $p$. In particular there is no Frobenius eigenvalue 1 in positive geometric
+degrees. Arithmetic degrees $i\ge2$ involve only $i$ and $i-1$ by the procyclic Galois
+sequence, so their rationalizations vanish. This proves the assertion about $h_i$ by
+the coefficient sequence.
+
+The Geisser--Levine calculation \cite[Theorem~8.3]{GL} with $\ZZ/p^r$ and Zariski
+descent again leave only $H^0_{\mathrm{Zar}}$ and $H^1_{\mathrm{Zar}}$ for $s\ge d-1$.
+They agree with or inject into their \'etale counterparts for the logarithmic sheaves.
+Milne's finite-field duality for logarithmic Hodge--Witt sheaves \cite{Milne},
+equivalently
+\cite[Theorem~4.1.4]{JSZ} with empty boundary, pairs $\nu_r^d$
+with $\nu_r^0=\ZZ/p^r$ in complementary degrees adding to $d+1$.
+In particular
+\[
+|H^a_{\et}(S,\nu_r^d)|
+      = |H^{d+1-a}_{\et}(S,\ZZ/p^r)|
+      \le h_{d+1-a}(S) \qquad(a=0,1).
+\]
+There remains $H^0(S,\nu_r^{d-1})$. A finite collection of smooth projective
+$(d-1)$-folds $Z_i$ mapping to $S$, defined over finite extensions of $k$, detects it
+by restriction \emph{simultaneously for all $r$}. To construct them, the finite group
+$H^0(S,\nu_1^{d-1})$ embeds in $H^0(S,\Omega^{d-1})$. For each nonzero element choose
+a geometric point and a tangent hyperplane on which its value is nonzero. Such a
+hyperplane exists by alternating multilinearity. A smooth sufficiently ample
+hypersurface section with that tangent hyperplane exists over the algebraic closure by
+Bertini with a prescribed first jet at the point. It and the map descend to a finite
+extension. This gives the desired injection for $r=1$. For $r>1$ use the functorial
+short exact sequence of logarithmic sheaves \cite[Theorem~1.1.6, with $D=0$]{JSZ}
+\[
+0\longrightarrow\nu_{r-1}^{d-1}\xrightarrow{p}
+            \nu_r^{d-1}\longrightarrow\nu_1^{d-1}\longrightarrow0.
+\]
+Here the first arrow is multiplication by $p$ on a lift. A section restricting to zero
+on all $Z_i$ reduces to zero at level one, hence comes from a global section at level
+$r-1$ by left exactness. Its restrictions there vanish by injectivity of the first
+arrow on each $Z_i$, so induction applies. The argument does not require surjectivity
+on global sections. Top-degree duality on the $Z_i$ bounds the orders of the detecting
+groups by $h_d(Z_i)$, computed over their own finite fields. Consequently one may take
+\begin{equation}\label{eq:32}
+C_{p,s}=
+ \begin{cases}
+ 1 & s>d,\\
+ h_{d+1}(S) & s=d,\\
+ h_d(S)\prod_i h_d(Z_i) & s=d-1.
+ \end{cases}
+\end{equation}
+All logarithmic sheaf assertions here use smoothness. In particular the test by
+restrictions does not apply to a singular special fibre without a separate argument.
+
+\paragraph{From coefficients to integral groups.}
+For $n>0$ and $n+1\ge d-1$ the increasing union of $K_n(S)[\ell^r]$ has order at most
+$C_{\ell,n+1}$ by the coefficient boundary. It stabilizes since the orders are
+bounded. Thus
+\[
+|\tors K_n(S)|\le\prod_\ell C_{\ell,n+1}.
+\]
+For $n\ge d-1$ also $|K_n(S)/\ell^r|\le C_{\ell,n}$. Let $B$ be the torsion-free
+quotient of $K_n(S)$. If $B/\ell B$ were nonzero, every $\ell^iB/\ell^{i+1}B$ would be
+isomorphic to it by torsion-freeness, contradicting the uniform bound on $|B/\ell^r
+B|$. Hence $B$ is a rational vector space. If $e$ kills the finite torsion subgroup,
+$eK_n(S)$ maps isomorphically to $B$ and splits the quotient. This proves
+\eqref{eq:29}.
+\end{proof}
+
+In particular for a smooth projective surface $S$ and a smooth hypersurface
+presentation $S=D\subset\PP^3$, \eqref{eq:22}--\eqref{eq:23} identify the full
+obstruction on the affine complement in degrees $n\ge2$. The rational rank is
+$\dim_{\QQ}K_{n-1}(S)_{\QQ}$ and its torsion order is at most $f_n\prod_\ell
+C_{\ell,n}$. For singular presentations the boundary corrections of \Sec{11} must be
+used.
+
+\newpage
+\subsection*{What the bounds leave open}
+For a smooth projective geometrically integral surface over a finite
+field and $n>0$, finite generation, finiteness and the vanishing
+of $K_n(S)_{\QQ}$ are equivalent by \eqref{eq:29}. No collection of finite
+coefficient groups by itself excludes a rational summand. Already
+$\QQ$ is torsion free with zero quotient by every positive integer.
+Conversely, finiteness of each fixed-exponent kernel alone would
+allow both $\bigoplus_\ell\ZZ/\ell$ and $\QQ_p/\ZZ_p$. The two
+uniformity assertions in \eqref{eq:30} exclude these possibilities separately.
+
+For a regular proper flat arithmetic surface $X$ with smooth generic curve
+$C$ of positive genus, the diagonal has a Jacobian term. A decomposition
+through number fields alone would induce zero on geometric $H^1$.
+In degrees $n\ge3$ the two adjacent positive coherent groups of each
+closed fibre are finite by normalization and localization at points.
+Hence restriction gives $K_n(X)_{\QQ}\simeq K_n(C)_{\QQ}$.
+This comparison leaves the rank of the generic curve undetermined.
+
+\section*{Scope of the computations}
+The accompanying script checks finite instances of the transfer
+polynomial, torsion inequalities, Euler pairing, archimedean rank
+formula and hypersurface calculations. It checks the ranks of the
+gluing and boundary matrices in the double-component example of
+\Sec{8}. For the Fermat example it
+enumerates the exponent matrices over \(\FF_5\), checks invariant
+characters and tests the action on points over three finite fields
+of characteristic different from five. It also checks the index
+ranges in \eqref{eq:30}--\eqref{eq:32} and tests lifting on finite
+matrices. The arguments establishing specialization, cohomological
+comparison and detection of logarithmic sections are given in the
+proofs. The script assumes the geometric inputs to each matrix calculation.
+
+\section*{Author contributions and use of AI}
+\begingroup
+\hyphenpenalty=10000
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.\par
+\endgroup
+
+
+\clearpage
+\begingroup
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.35em}
+
+\bibitem{BKL}
+S.~Bloch, A.~Kas and D.~Lieberman,
+\href{https://www.numdam.org/item/CM_1976__33_2_135_0/}{\emph{Zero cycles on surfaces with $p_g=0$}},
+Compositio Math. \textbf{33} (1976), no.~2, 135--145.
+
+\bibitem{BS}
+S.~Bloch and V.~Srinivas,
+\paper{10.2307/2374341}{Remarks on correspondences and algebraic cycles},
+Amer. J. Math. \textbf{105} (1983), no.~5, 1235--1253.
+
+\bibitem{Borel}
+A.~Borel, \paper{10.24033/asens.1269}{Stable real cohomology of arithmetic groups},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{7} (1974), no.~2, 235--272.
+
+\bibitem{BorelZ}
+A.~Borel, \href{https://www.numdam.org/item/ASNSP_1977_4_4_4_613_0/}{\emph{Cohomologie de $\mathrm{SL}_n$ et valeurs de fonctions z\^eta aux points entiers}},
+Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{4} (1977), no.~4, 613--636.
+
+\bibitem{CM}
+D.~Clausen and A.~Mathew, \paper{10.1007/s00222-021-01043-3}{Hyperdescent and \'etale $K$-theory},
+Invent. Math. \textbf{225} (2021), no.~3, 981--1076.
+
+\bibitem{CP}
+V.~Cossart and O.~Piltant,
+\paper{10.1016/j.jalgebra.2019.02.017}{Resolution of singularities of arithmetical threefolds},
+J. Algebra \textbf{529} (2019), 268--535.
+
+\bibitem{Del}
+P.~Deligne, \paper{10.1007/BF02684373}{La conjecture de Weil. I},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{43} (1974), 273--307.
+
+\bibitem{Fuji}
+K.~Fujiwara, \emph{A proof of the absolute purity conjecture (after Gabber)},
+in \emph{Algebraic Geometry 2000, Azumino}, Adv. Stud. Pure Math. \textbf{36},
+Math. Soc. Japan, Tokyo, 2002, 153--183.
+
+\bibitem{Fulton}
+W.~Fulton, \paper{10.1007/978-1-4612-1700-8}{Intersection Theory},
+second ed., Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{2},
+Springer, Berlin, 1998.
+
+\bibitem{Gab}
+O.~Gabber, \emph{Sur la torsion dans la cohomologie $\ell$-adique d'une vari\'et\'e},
+C. R. Acad. Sci. Paris S\'er. I Math. \textbf{297} (1983), no.~3, 179--182.
+
+\bibitem{GL}
+T.~Geisser and M.~Levine,
+\paper{10.1007/s002229900034}{The $K$-theory of fields in characteristic $p$},
+Invent. Math. \textbf{139} (2000), no.~3, 459--493.
+
+\bibitem{Beau}
+G.~Gonz\'alez-Diez, G.~A. Jones and D.~Torres-Teigell,
+\paper{10.7146/math.scand.a-17106}{Beauville surfaces with abelian Beauville group},
+Math. Scand. \textbf{114} (2014), no.~2, 191--204.
+
+\bibitem{Gr}
+D.~R. Grayson, \paper{10.1007/BFb0062167}{Finite generation of $K$-groups of a curve over a finite field},
+in \emph{Algebraic $K$-Theory, Part I}, Lecture Notes in Math. \textbf{966},
+Springer, Berlin, 1982, 69--90.
+
+\bibitem{Gregory}
+O.~Gregory,
+\paper{10.1016/j.jpaa.2023.107518}{Motivic cohomology and $K$-theory of some surfaces over finite fields},
+J. Pure Appl. Algebra \textbf{228} (2024), no.~4, article 107518.
+
+\bibitem{GS}
+M.~Gros and N.~Suwa,
+\paper{10.1215/S0012-7094-88-05727-4}{La conjecture de Gersten pour les faisceaux de Hodge--Witt logarithmique},
+Duke Math. J. \textbf{57} (1988), no.~2, 615--628.
+
+\bibitem{GKR}
+R.~Gupta, A.~Krishna and J.~Rathore,
+\emph{Motivic cohomology and $K$-groups of varieties over higher local fields},
+\href{https://doi.org/10.48550/arXiv.2603.21000}{arXiv:2603.21000} (2026).
+
+\bibitem{Harder}
+G.~Harder,
+\paper{10.1007/BF01389786}{Die Kohomologie $S$-arithmetischer Gruppen \"uber Funktionenk\"orpern},
+Invent. Math. \textbf{42} (1977), 135--175.
+
+\bibitem{Ill}
+L.~Illusie, \paper{10.24033/asens.1374}{Complexe de de Rham--Witt et cohomologie cristalline},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{12} (1979), no.~4, 501--661.
+
+\bibitem{JSZ}
+U.~Jannsen, S.~Saito and Y.~Zhao,
+\paper{10.1112/S0010437X1800711X}{Duality for relative logarithmic de Rham--Witt sheaves and wildly ramified class field theory over finite fields},
+Compositio Math. \textbf{154} (2018), no.~6, 1306--1331.
+
+\bibitem{Ka}
+B.~Kahn,
+\paper{10.1016/j.ansens.2003.02.002}{\'Equivalences rationnelle et num\'erique sur certaines vari\'et\'es de type ab\'elien sur un corps fini},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{36} (2003), no.~6, 977--1002.
+
+\bibitem{Kfin}
+B.~Kahn, \paper{10.1016/S0022-314X(02)00064-1}{Some finiteness results for \'etale cohomology},
+J. Number Theory \textbf{99} (2003), no.~1, 57--73.
+
+\bibitem{Kahn}
+B.~Kahn, \paper{10.1007/978-3-540-27855-9_9}{Algebraic $K$-theory, algebraic cycles and arithmetic geometry},
+in \emph{Handbook of $K$-Theory}, Springer, Berlin, 2005, 351--428.
+
+\bibitem{KS}
+K.~Kato and S.~Saito, \paper{10.1090/conm/055.1/862639}{Global class field theory of arithmetic schemes},
+in \emph{Applications of Algebraic $K$-Theory to Algebraic Geometry and Number Theory, Part I},
+Contemp. Math. \textbf{55}, Amer. Math. Soc., Providence, RI, 1986, 255--331.
+
+\bibitem{KM}
+N.~M. Katz and W.~Messing,
+\paper{10.1007/BF01405203}{Some consequences of the Riemann hypothesis for varieties over finite fields},
+Invent. Math. \textbf{23} (1974), no.~1, 73--77.
+
+\bibitem{Kim}
+S.-I.~Kimura, \paper{10.1007/s00208-004-0577-3}{Chow groups are finite dimensional, in some sense},
+Math. Ann. \textbf{331} (2005), no.~1, 173--201.
+
+\bibitem{MS}
+A.~S. Merkurjev and A.~A. Suslin,
+\paper{10.1070/IM1983v021n02ABEH001793}{$K$-cohomology of Severi--Brauer varieties and the norm residue homomorphism},
+Math. USSR-Izv. \textbf{21} (1983), no.~2, 307--340.
+
+\bibitem{Milne}
+J.~S. Milne, \href{https://www.jmilne.org/math/articles/1986a.pdf}{\emph{Values of zeta functions of varieties over finite fields}},
+Amer. J. Math. \textbf{108} (1986), no.~2, 297--360.
+
+\bibitem{ADT}
+J.~S. Milne, \href{https://www.jmilne.org/math/Books/ADTnot.pdf}{\emph{Arithmetic Duality Theorems}},
+second ed., BookSurge, Charleston, SC, 2006.
+
+\bibitem{QF}
+D.~Quillen,
+\paper{10.2307/1970825}{On the cohomology and $K$-theory of the general linear groups over a finite field},
+Ann. of Math. (2) \textbf{96} (1972), no.~3, 552--586.
+
+\bibitem{QH}
+D.~Quillen, \paper{10.1007/BFb0067053}{Higher algebraic $K$-theory. I},
+in \emph{Algebraic $K$-Theory I, Higher $K$-Theories}, Lecture Notes in Math.
+\textbf{341}, Springer, Berlin, 1973, 85--147.
+
+\bibitem{QN}
+D.~Quillen, \paper{10.1007/BFb0067056}{Finite generation of the groups $K_i$ of rings of algebraic integers},
+in \emph{Algebraic $K$-Theory I, Higher $K$-Theories}, Lecture Notes in Math.
+\textbf{341}, Springer, Berlin, 1973, 179--198.
+
+\bibitem{TT}
+R.~W. Thomason and T.~Trobaugh,
+\paper{10.1007/978-0-8176-4576-2_10}{Higher algebraic $K$-theory of schemes and of derived categories},
+in \emph{The Grothendieck Festschrift, Vol. III}, Progr. Math. \textbf{88},
+Birkh\"auser, Boston, 1990, 247--435.
+
+\bibitem{Vial}
+C.~Vial, \paper{10.1016/j.crma.2010.10.017}{Pure motives with representable Chow groups},
+C. R. Math. Acad. Sci. Paris \textbf{348} (2010), nos.~21--22, 1191--1195.
+\end{thebibliography}
+\endgroup
+
+\end{document}

@@ -1,0 +1,36 @@
+{
+  "title": "Integral descent and the higher K-groups of arithmetic models of surfaces",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-28",
+  "version": "v1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "email": "qianpeng@student.unimelb.edu.au"
+    }
+  ],
+  "description": "<p>Let X be a regular proper flat model over a number ring of a smooth projective geometrically integral surface. Suppose that over the geometric function field the class of its generic point comes from a constant zero-cycle with rational coefficients. Every K<sub>n</sub>(X) for n &ge; 0 is finitely generated. Every closed fibre has finite coherent G-groups in positive degrees, including singular, reducible and multiple fibres. The positive ranks are given by the geometric Néron–Severi representation and the archimedean places. In degree zero there is a local correction. A quotient of two Fermat quintics gives a general-type example over the rationals.</p><p>Finite generation descends degree by degree along dominant generically finite rational maps between regular proper schemes of the same dimension at most three over a finite field or a number ring. For smooth projective geometrically integral threefolds over a finite field, support of the generic point class on a curve after extension of constants implies finiteness in positive degrees. This includes geometrically rationally chain connected threefolds. For smooth projective geometrically integral varieties of dimension d &ge; 2 over finite fields, torsion is finite for positive n &ge; d &minus; 2, and the quotient by torsion is uniquely divisible for n &ge; d &minus; 1.</p>",
+  "keywords": [
+    "algebraic K-theory",
+    "Bass conjecture",
+    "arithmetic models",
+    "zero-cycles",
+    "decomposition of the diagonal",
+    "threefolds over finite fields",
+    "Parshin conjecture"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/bass-finite-generation-higher-k-groups-arithmetic-surfaces-threefolds",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}
